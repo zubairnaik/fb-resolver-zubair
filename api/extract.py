@@ -6,7 +6,8 @@ class handler(BaseHTTPRequestHandler):
         q=urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
         url=(q.get('url') or [''])[0]
         try:
-            with yt_dlp.YoutubeDL({'quiet':True,'no_warnings':True,'noplaylist':True,'format':'bv*[height<=720]+ba/b[height<=720]/b'}) as y:
+            opts={'quiet':True,'no_warnings':True,'noplaylist':True,'format':'bv*[height<=720]+ba/b[height<=720]/b','extractor_args':{'youtube':{'player_client':['tv','web_safari','android_vr','ios']}}}
+            with yt_dlp.YoutubeDL(opts) as y:
                 info=y.extract_info(url,download=False)
             fmts=info.get('requested_formats') or []
             direct=info.get('url') or (fmts[0].get('url') if fmts else '')
